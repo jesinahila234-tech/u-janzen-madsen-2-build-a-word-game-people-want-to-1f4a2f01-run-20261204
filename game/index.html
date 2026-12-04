@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wordmeld — the blend-word game</title>
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- Title screen -->
+  <section id="screen-title" class="screen" aria-label="Wordmeld title screen">
+    <div class="logo-row">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M26 6h12v14l14 22c2 3 3 6 3 9a9 9 0 0 1-9 9H18a9 9 0 0 1-9-9c0-3 1-6 3-9L26 20V6z" fill="none" stroke="#f5b942" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M14 44h36l2 3a7 7 0 0 1-6 10H18a7 7 0 0 1-6-10l2-3z" fill="#f5b942" opacity="0.85"/>
+        <circle cx="26" cy="48" r="2.4" fill="#171233"/>
+        <circle cx="36" cy="52" r="1.8" fill="#171233"/>
+        <circle cx="32" cy="44" r="1.5" fill="#171233"/>
+      </svg>
+      <h1 class="logo">WORDMELD</h1>
+    </div>
+    <p class="tagline">Two words walk in. <b>One word</b> walks out.</p>
+
+    <div class="howto">
+      <h2>How to play</h2>
+      <ol>
+        <li>We show you <b>two words</b>. They fuse into one real <b>blend word</b> (a portmanteau).</li>
+        <li><b>Type the blend</b> and press <b>Enter</b>. 3 tries per round, 8 rounds per game.</li>
+        <li>Faster answers earn a bigger <b>speed bonus</b> (up to +50); correct streaks add <b>+10 each</b>.</li>
+      </ol>
+      <div class="example">
+        <span class="mini-word">SMOKE</span><span class="op">+</span><span class="mini-word">FOG</span><span class="op">=</span><span class="mini-blend">SMOG</span>
+      </div>
+    </div>
+
+    <p class="controls-line">Controls — <b>type letters</b> to fill the tiles · <b>Enter</b> to submit · <b>Backspace</b> to edit<br>
+    <b>Hint</b> reveals the first letter (−25 pts) · after 2 wrong guesses the first letter is free</p>
+
+    <button id="start-btn" class="btn" type="button">Start Melding</button>
+    <p class="best-line">Best score: <b id="best-score">0</b></p>
+  </section>
+
+  <!-- Play screen -->
+  <section id="screen-play" class="screen" hidden aria-label="Wordmeld game screen">
+    <div class="topbar">
+      <span class="round-label">Round <b id="round-label">1/8</b></span>
+      <span class="score-label">Score <b id="score-label">0</b></span>
+      <span class="streak-label off" id="streak-label">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4-4 5-4 10a4 4 0 0 0 8 0c0-2-1-3-1-3s3 1 3 5a6 6 0 0 1-12 0C6 8 12 6 12 2z" fill="#ff8a5c"/></svg>
+        Streak <b id="streak-count">0</b>
+      </span>
+    </div>
+
+    <p class="difficulty" id="difficulty-label">Easy</p>
+    <div class="speedbar">
+      <p class="speed-label">Speed bonus <b id="speed-value">+50</b> — faster is worth more</p>
+      <div class="track"><div class="fill" id="speed-fill" style="width:100%"></div></div>
+    </div>
+
+    <div class="fusion">
+      <span class="word-card" id="word-a">SMOKE</span>
+      <span class="op">+</span>
+      <span class="word-card" id="word-b">FOG</span>
+      <span class="op">=</span>
+    </div>
+
+    <div class="tiles" id="tiles"></div>
+    <p class="feedback info" id="feedback">Type the word they melt into!</p>
+
+    <div class="tries" id="tries"><span>Tries left</span></div>
+
+    <div class="actions">
+      <button id="submit-btn" class="btn" type="button">Check ✓</button>
+      <button id="hint-btn" class="btn-ghost" type="button">Hint −25</button>
+      <button id="next-btn" class="btn-ghost" type="button" hidden>Next →</button>
+    </div>
+    <p class="kbd-hint"><b>Type</b> letters · <b>Enter</b> to check · <b>Backspace</b> to edit</p>
+  </section>
+
+  <!-- End screen -->
+  <section id="screen-end" class="screen" hidden aria-label="Wordmeld results screen">
+    <p class="end-kicker">Game over — you are a</p>
+    <h2 class="rank-title" id="rank-title">Blend Master</h2>
+    <p class="final-score">Final score <b id="final-score">0</b></p>
+    <p class="new-best" id="new-best" hidden>★ New best score! ★</p>
+    <div class="stats">
+      <div class="stat"><div class="value" id="stat-streak">0</div><div class="label">Best streak</div></div>
+      <div class="stat"><div class="value" id="stat-solved">0/8</div><div class="label">Rounds solved</div></div>
+      <div class="stat"><div class="value" id="stat-accuracy">0%</div><div class="label">Accuracy</div></div>
+    </div>
+    <button id="again-btn" class="btn" type="button">Play Again</button>
+  </section>
+
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
